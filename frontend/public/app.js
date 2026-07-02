@@ -9,6 +9,8 @@ async function loadContent() {
   const content = await fetch('/api/content').then(r => r.json());
   const contentMap = Object.fromEntries(content.map(item => [item.slug, item]));
 
+  const brand = document.querySelector('.brand');
+  if (brand) brand.textContent = settings.site_name || 'Psicología Clara';
   document.title = settings.site_name || 'Consulta de Psicología';
   hero.textContent = settings.hero_title || contentMap.hero?.title || 'Acompañamiento psicológico cercano y profesional';
   heroBody.textContent = settings.hero_body || contentMap.hero?.body || 'Sesiones individuales, online y presenciales para cuidar tu bienestar emocional.';
@@ -39,6 +41,20 @@ async function loadContent() {
   }
 }
 
+function setupAuthTabs() {
+  const buttons = document.querySelectorAll('.tab-btn');
+  const forms = document.querySelectorAll('.auth-form');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(btn => btn.classList.remove('active'));
+      forms.forEach(form => form.classList.add('hidden'));
+      button.classList.add('active');
+      const target = document.getElementById(button.dataset.target);
+      if (target) target.classList.remove('hidden');
+    });
+  });
+}
+
 async function login(e) {
   e.preventDefault();
   const form = e.target;
@@ -66,8 +82,10 @@ async function register(e) {
 }
 
 loadContent();
+setupAuthTabs();
 
 document.getElementById('loginForm').addEventListener('submit', login);
+document.getElementById('registerForm').addEventListener('submit', register);
 document.getElementById('contactForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   alert('Gracias por tu mensaje. En un MVP real se enviaría por email.');

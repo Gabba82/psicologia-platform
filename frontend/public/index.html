@@ -15,13 +15,18 @@
           <a href="#services">Servicios</a>
           <a href="#about">Sobre mí</a>
           <a href="#contact">Contacto</a>
-          <a href="#" id="authLink">Acceder</a>
+          <a href="/blog">Blog</a>
+          <a href="#auth-section" id="authLink">Acceder</a>
         </div>
       </nav>
       <div class="hero-content">
+        <span class="pill">Atención psicológica cercana y profesional</span>
         <h1 id="heroTitle">Acompañamiento psicológico cercano y profesional</h1>
         <p id="heroBody">Sesiones individuales, online y presenciales para cuidar tu bienestar emocional.</p>
-        <a class="btn primary" href="#contact">Reservar cita</a>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">Reservar cita</a>
+          <a class="btn secondary" href="/blog">Leer artículos</a>
+        </div>
       </div>
     </header>
 
@@ -48,15 +53,23 @@
       </section>
     </main>
 
-    <section class="section auth-section">
-      <div class="card">
-        <h3>Área privada</h3>
-        <form id="loginForm">
+    <section id="auth-section" class="section auth-section">
+      <div class="card auth-card">
+        <div class="auth-switch">
+          <button class="tab-btn active" data-target="loginForm">Iniciar sesión</button>
+          <button class="tab-btn" data-target="registerForm">Crear cuenta</button>
+        </div>
+        <form id="loginForm" class="auth-form">
           <input name="email" placeholder="Email" required />
           <input name="password" type="password" placeholder="Contraseña" required />
           <button class="btn primary" type="submit">Entrar</button>
         </form>
-        <p>¿Aún no tienes cuenta? <a href="#" id="registerLink">Regístrate</a></p>
+        <form id="registerForm" class="auth-form hidden">
+          <input name="name" placeholder="Tu nombre" required />
+          <input name="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Contraseña" required />
+          <button class="btn primary" type="submit">Crear cuenta</button>
+        </form>
       </div>
     </section>
 
