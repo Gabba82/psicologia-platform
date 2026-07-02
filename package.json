@@ -1,0 +1,19 @@
+{
+  "name": "psicologia-platform",
+  "version": "1.0.0",
+  "description": "MVP de plataforma SaaS para consulta de psicología",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  }
+}

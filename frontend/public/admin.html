@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel administrativo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">Panel administrativo</div>
+        <a href="/" id="logoutBtn">Salir</a>
+      </nav>
+    </header>
+
+    <main class="section">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Resumen</h3>
+          <p id="summaryText">Cargando...</p>
+        </div>
+        <div class="card">
+          <h3>Configuración</h3>
+          <form id="settingsForm">
+            <input name="site_name" placeholder="Nombre del sitio" />
+            <input name="hero_title" placeholder="Título principal" />
+            <textarea name="hero_body" placeholder="Texto principal"></textarea>
+            <label><input type="checkbox" name="popup_enabled" value="true" /> Mostrar popup emergente</label>
+            <input name="popup_title" placeholder="Título del popup" />
+            <textarea name="popup_body" placeholder="Texto del popup"></textarea>
+            <input name="popup_cta_label" placeholder="Texto del botón" />
+            <input name="popup_cta_url" placeholder="URL del botón" />
+            <button class="btn primary" type="submit">Guardar configuración</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top:1rem;">
+        <div class="card">
+          <h3>Crear artículo</h3>
+          <form id="postForm">
+            <input name="title" placeholder="Título del artículo" required />
+            <textarea name="excerpt" placeholder="Resumen breve"></textarea>
+            <textarea name="content" placeholder="Contenido del artículo" required></textarea>
+            <label><input type="checkbox" name="published" value="true" checked /> Publicado</label>
+            <button class="btn primary" type="submit">Guardar artículo</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Gestión de citas</h3>
+          <table class="table">
+            <thead>
+              <tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="adminAppointments"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

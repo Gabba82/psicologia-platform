@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Área privada</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">Área privada</div>
+        <a href="#" id="logoutBtn">Cerrar sesión</a>
+      </nav>
+    </header>
+
+    <main class="section">
+      <h1 id="welcomeTitle">Bienvenido</h1>
+      <div class="card-grid">
+        <section class="card">
+          <h3>Próximas citas</h3>
+          <div id="appointmentsList"></div>
+        </section>
+        <section class="card">
+          <h3>Solicitar cita</h3>
+          <form id="appointmentForm">
+            <select name="service_id" id="serviceSelect"></select>
+            <input name="scheduled_at" type="datetime-local" required />
+            <textarea name="notes" placeholder="Notas opcionales"></textarea>
+            <button class="btn primary" type="submit">Reservar</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="/private.js"></script>
+  </body>
+</html>

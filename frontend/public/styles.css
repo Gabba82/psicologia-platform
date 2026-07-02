@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --primary: #4f7cac;
+  --secondary: #f4efe8;
+  --accent: #7b8f69;
+  --text: #233142;
+  --background: #fcfaf7;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--background); color:var(--text); line-height:1.6; }
+a { color:var(--primary); text-decoration:none; }
+.hero { background: linear-gradient(135deg, var(--secondary), #fff); padding: 2rem 1.5rem 4rem; }
+.nav { display:flex; justify-content:space-between; align-items:center; max-width:1050px; margin:0 auto; }
+.brand { font-weight:700; font-size:1.2rem; }
+.nav-links { display:flex; gap:1rem; }
+.hero-content { max-width:700px; margin:3rem auto 0; text-align:center; }
+.btn { display:inline-block; padding:0.8rem 1.2rem; border-radius:999px; border:0; cursor:pointer; }
+.btn.primary { background:var(--primary); color:white; }
+.section { max-width:1050px; margin:0 auto; padding:2rem 1.5rem; }
+.card-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
+.card { background:white; border-radius:16px; padding:1.25rem; box-shadow:0 10px 30px rgba(0,0,0,.06); }
+input, textarea, select { width:100%; padding:0.8rem; margin-bottom:0.8rem; border:1px solid #ddd; border-radius:10px; }
+.auth-section { margin-bottom:2rem; }
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { padding:0.75rem; border-bottom:1px solid #eee; text-align:left; }
+.popup { position:fixed; inset:0; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:1000; }
+.popup-card { max-width:420px; }
+@media (max-width: 700px) { .nav { flex-direction:column; gap:0.8rem; } .nav-links { flex-wrap:wrap; justify-content:center; } }

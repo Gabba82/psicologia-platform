@@ -1,0 +1,57 @@
+async function loadAdmin() {
+  const summary = await fetch('/api/admin/summary', { headers: { 'Content-Type': 'application/json' } }).then(r => r.json());
+  document.getElementById('summaryText').textContent = `Citas: ${summary.totalAppointments} · Clientes: ${summary.totalClients} · Próximas: ${summary.upcoming}`;
+
+  const settings = await fetch('/api/admin/settings').then(r => r.json());
+  const form = document.getElementById('settingsForm');
+  Object.entries(settings).forEach(([key, value]) => {
+    const input = form.elements[key];
+    if (!input) return;
+    if (input.type === 'checkbox') input.checked = Boolean(value);
+    else input.value = value;
+  });
+
+  const appointments = await fetch('/api/admin/appointments').then(r => r.json());
+  const tbody = document.getElementById('adminAppointments');
+  tbody.innerHTML = appointments.map(appointment => `
+    <tr>
+      <td>${appointment.client_name}</td>
+      <td>${appointment.service_name}</td>
+      <td>${new Date(appointment.scheduled_at).toLocaleString('es-ES')}</td>
+      <td>
+        <select data-id="${appointment.id}" class="status-select">
+          <option value="pending" ${appointment.status === 'pending' ? 'selected' : ''}>Pendiente</option>
+          <option value="completed" ${appointment.status === 'completed' ? 'selected' : ''}>Completada</option>
+          <option value="cancelled" ${appointment.status === 'cancelled' ? 'selected' : ''}>Cancelada</option>
+        </select>
+      </td>
+    </tr>
+  `).join('');
+
+  document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', async (event) => {
+      const id = event.target.getAttribute('data-id');
+      await fetch(`/api/admin/appointments/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: event.target.value }) });
+      alert('Estado actualizado');
+    });
+  });
+}
+
+document.getElementById('settingsForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(event.target).entries());
+  payload.popup_enabled = Boolean(payload.popup_enabled);
+  await fetch('/api/admin/settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  alert('Configuración guardada');
+});
+
+document.getElementById('postForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(event.target).entries());
+  payload.published = Boolean(payload.published);
+  await fetch('/api/admin/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  alert('Artículo guardado');
+  event.target.reset();
+});
+
+loadAdmin();
