@@ -34,4 +34,9 @@ input, textarea, select { width:100%; padding:0.8rem; margin-bottom:0.8rem; bord
 .table th, .table td { padding:0.75rem; border-bottom:1px solid #eee; text-align:left; }
 .popup { position:fixed; inset:0; background:rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:1000; }
 .popup-card { max-width:420px; }
+.calendar-header { font-weight:700; margin-bottom:0.75rem; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:0.5rem; }
+.calendar-cell { background:#f7f7f7; border-radius:10px; min-height:70px; padding:0.5rem; font-size:0.9rem; }
+.calendar-cell.muted { background:#f1f1f1; }
+.calendar-count { font-size:0.8rem; color:var(--primary); margin-top:0.35rem; }
 @media (max-width: 700px) { .nav { flex-direction:column; gap:0.8rem; } .nav-links { flex-wrap:wrap; justify-content:center; } }

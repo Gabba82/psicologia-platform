@@ -64,4 +64,28 @@ document.getElementById('postForm').addEventListener('submit', async (event) => 
   event.target.reset();
 });
 
+async function loadCalendar(monthOffset = 0) {
+  const today = new Date();
+  const base = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+  const monthLabel = base.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+  document.getElementById('calendarHeader').textContent = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+
+  const startDay = new Date(base.getFullYear(), base.getMonth(), 1).getDay();
+  const daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  const grid = document.getElementById('calendarGrid');
+  const firstDayOffset = (startDay + 6) % 7;
+  const cells = [];
+  for (let i = 0; i < firstDayOffset; i += 1) cells.push('<div class="calendar-cell muted"></div>');
+
+  const appointments = await fetch(`/api/admin/appointments`).then(r => r.json());
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const dateKey = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const count = appointments.filter(item => item.scheduled_at.startsWith(dateKey)).length;
+    cells.push(`<div class="calendar-cell"><strong>${day}</strong><div class="calendar-count">${count} cita${count === 1 ? '' : 's'}</div></div>`);
+  }
+
+  grid.innerHTML = cells.join('');
+}
+
 loadAdmin();
+loadCalendar();
