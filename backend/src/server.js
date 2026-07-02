@@ -171,6 +171,14 @@ async function initDb() {
     await db.run('INSERT INTO services (name, duration_minutes, price, modality, description) VALUES (?, ?, ?, ?, ?)', ['Terapia presencial', 50, 80, 'presencial', 'Sesión presencial de 50 minutos']);
   }
 
+  const appointmentCount = await db.get('SELECT COUNT(*) as count FROM appointments');
+  if (appointmentCount.count === 0) {
+    const client = await db.get('SELECT id FROM users WHERE email = ?', ['cliente@clinic.test']);
+    const service = await db.get('SELECT id FROM services WHERE name = ?', ['Terapia individual']);
+    const now = new Date().toISOString();
+    await db.run('INSERT INTO appointments (user_id, service_id, scheduled_at, status, notes) VALUES (?, ?, ?, ?, ?)', [client.id, service.id, now, 'pending', 'Primera sesión de prueba']);
+  }
+
   const contentCount = await db.get('SELECT COUNT(*) as count FROM content_blocks');
   if (contentCount.count === 0) {
     await db.run('INSERT INTO content_blocks (slug, title, body) VALUES (?, ?, ?)', ['hero', 'Inicio', 'Atención psicológica cercana, profesional y personalizada.']);
@@ -284,7 +292,15 @@ app.get('/api/admin/summary', requireAdmin, async (req, res) => {
   const totalAppointments = await db.get('SELECT COUNT(*) as count FROM appointments');
   const totalClients = await db.get('SELECT COUNT(*) as count FROM users WHERE role = ?', ['client']);
   const upcoming = await db.get('SELECT COUNT(*) as count FROM appointments WHERE status = ? AND scheduled_at >= ?', ['pending', new Date().toISOString()]);
-  res.json({ totalAppointments: totalAppointments.count, totalClients: totalClients.count, upcoming: upcoming.count });
+  const completed = await db.get('SELECT COUNT(*) as count FROM appointments WHERE status = ?', ['completed']);
+  const cancelled = await db.get('SELECT COUNT(*) as count FROM appointments WHERE status = ?', ['cancelled']);
+  res.json({ totalAppointments: totalAppointments.count, totalClients: totalClients.count, upcoming: upcoming.count, completed: completed.count, cancelled: cancelled.count });
+});
+
+app.get('/api/admin/clients', requireAdmin, async (req, res) => {
+  const db = await dbPromise;
+  const rows = await db.all('SELECT id, name, email, role, status, created_at FROM users WHERE role = ? ORDER BY created_at DESC', ['client']);
+  res.json(rows);
 });
 
 app.get('/api/admin/settings', requireAdmin, async (req, res) => {

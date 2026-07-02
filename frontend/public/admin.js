@@ -1,6 +1,16 @@
 async function loadAdmin() {
   const summary = await fetch('/api/admin/summary', { headers: { 'Content-Type': 'application/json' } }).then(r => r.json());
-  document.getElementById('summaryText').textContent = `Citas: ${summary.totalAppointments} · Clientes: ${summary.totalClients} · Próximas: ${summary.upcoming}`;
+  document.getElementById('summaryText').textContent = `Citas: ${summary.totalAppointments} · Clientes: ${summary.totalClients} · Próximas: ${summary.upcoming} · Completadas: ${summary.completed} · Canceladas: ${summary.cancelled}`;
+
+  const clients = await fetch('/api/admin/clients').then(r => r.json());
+  const clientsTable = document.getElementById('clientsTable');
+  clientsTable.innerHTML = clients.map(client => `
+    <tr>
+      <td>${client.name}</td>
+      <td>${client.email}</td>
+      <td>${client.status}</td>
+    </tr>
+  `).join('');
 
   const settings = await fetch('/api/admin/settings').then(r => r.json());
   const form = document.getElementById('settingsForm');

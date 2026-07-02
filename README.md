@@ -59,3 +59,9 @@ La aplicación queda disponible en http://localhost:3000.
 - Añadir calendario visual y rango de fechas.
 - Migrar a PostgreSQL y autenticación JWT.
 - Añadir módulos de RGPD, consentimientos y campañas de email completas.
+
+## Mejoras incorporadas en esta iteración
+
+- Nuevo resumen administrativo con métricas básicas de citas y clientes.
+- Listado de clientes recientes desde el panel de administración.
+- Datos demo de citas para que el administrador vea actividad desde el primer inicio.
